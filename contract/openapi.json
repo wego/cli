@@ -6271,11 +6271,10 @@
             "name": "cityCode",
             "schema": {
               "type": "string",
-              "pattern": "^[A-Z]{3}$",
               "example": "BKK"
             },
             "required": true,
-            "description": "City code the link searches, e.g. BKK. Take it from a places result's code or cityCode, never its numeric id. A lat/lng pair cannot be shared: wego.com serves no coordinate search URL. To link one hotel instead of a search, use the pageUrl that hotel carries."
+            "description": "City code the link searches: a 3-letter code (BKK), or the numeric code a city without an airport carries (Makkah is 8283, Cannes is 1293-74). Take it from a places result's code or cityCode, never its numeric id. A lat/lng pair cannot be shared: wego.com serves no coordinate search URL. To link one hotel instead of a search, use the pageUrl that hotel carries."
           },
           {
             "in": "query",
