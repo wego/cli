@@ -29,6 +29,8 @@ Then open only the reference for your path, and keep to that path for the whole 
 
 Both the CLI and the MCP tools read live inventory and prices. Quote what they return rather than estimating, and never invent a figure they did not give you.
 
+A flight fare whose `price.paymentBasis` reads `no_method_selected` is priced before any payment fee, and checkout can add one depending on how the traveller pays. Say so when you quote it, and never add or estimate that fee yourself.
+
 ### Keep inputs and IDs
 
 Retain the user's original search inputs and the IDs returned by each command or tool. Map follow-ups such as "option 2" back to the corresponding object in the most recent result.
