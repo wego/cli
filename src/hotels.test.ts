@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { parseRoomsArgs, settleRates } from "./commands";
+import { parseHotelsShareArgs, parseRoomsArgs, settleRates } from "./commands";
 import { HOTELS } from "./verticals";
 
 /**
@@ -189,5 +189,23 @@ describe("HOTELS empty-page note", () => {
     expect(
       HOTELS.searchNote(page(false, {}, [{ hotelId: 1 }]), "sid-1"),
     ).toBeUndefined();
+  });
+});
+
+describe("parseHotelsShareArgs", () => {
+  const DATES = ["2027-01-20", "2027-01-22"];
+
+  it("accepts a 3-letter code and the numeric code of a city without an airport", () => {
+    for (const code of ["BKK", "8283", "1293-74"]) {
+      expect(parseHotelsShareArgs([code, ...DATES]).cityCode).toBe(code);
+    }
+  });
+
+  it("refuses a code a search URL cannot carry, pointing at places --types city", () => {
+    for (const code of ["bkk", "Makkah", "21.42,39.82", "8283x", "1293-"]) {
+      expect(() => parseHotelsShareArgs([code, ...DATES])).toThrow(
+        /city code from `.+ places <name> --types city`: 3 uppercase letters \(BKK\), or the numeric code/,
+      );
+    }
   });
 });

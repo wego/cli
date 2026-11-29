@@ -391,11 +391,6 @@ describe("hotels usage errors: exit 2, no request", () => {
       "--rooms",
     ],
     [
-      "share: a hotelId, naming the city code as the way through",
-      ["hotels", "share", "710862", ...DATES],
-      "city code",
-    ],
-    [
       "share: lat,lng",
       ["hotels", "share", "13.75,100.5", ...DATES],
       "city code",
@@ -1261,6 +1256,14 @@ describe("hotels share", () => {
     expect(json<{ searchUrl: string }>(result).searchUrl).toBe(
       body("hotels-search-link").searchUrl,
     );
+  });
+
+  it("shares a city without an airport by its numeric code", async () => {
+    signIn(s.home);
+    const fake = s.fake({ routes: [route("hotels-search-link")] });
+    const result = await s.run(["hotels", "share", "8283", ...DATES]);
+    expect(result.code).toBe(0);
+    expect(query(fake, "getHotelSearchLink").cityCode).toBe("8283");
   });
 
   it("sends --rooms, the same occupancy vocabulary as hotels search", async () => {

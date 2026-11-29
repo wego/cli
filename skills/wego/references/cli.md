@@ -520,9 +520,9 @@ wego hotels share <cityCode> <checkIn> <checkOut> \
 
 No prior search needed. Pass the same `--site`, `--currency` and `--locale` the search used, so the recipient opens it in the same market; the link runs live, so they see current prices, not this conversation's.
 
-**Never hand-build a wego.com hotels URL, and never put a `places` `id` in one.** Only a `code` addresses a city there; a numeric id silently loads a different country. This command is the only supported way to make a hotel link that keeps working.
+**Never hand-build a wego.com hotels URL, and never put a `places` `id` or a hotelId in one.** A hotelId is numeric like a city code, so `hotels share` cannot refuse it, and the link opens whichever city has that code. Pass only a `code` from `wego places "<city>" --types city`. Only a `code` addresses a city there; a numeric id silently loads a different country. This command is the only supported way to make a hotel link that keeps working.
 
-It refuses what a search URL cannot carry, each an exit 2 before any call: anything that is not an uppercase 3-letter city code, **a hotelId, a coordinate or a city name** (share the city instead and name the hotel in your message, taking the code from `wego places "<city>" --types city`), and **`--children` above 0 without `--children-ages`** (elsewhere a missing age is priced at 8; here that guess reaches someone who cannot correct it).
+It refuses what a search URL cannot carry, each an exit 2 before any call: anything that is not a city code (3 uppercase letters, or the numeric code a city without an airport carries, Makkah `8283`), **a coordinate or a city name** (share the city instead and name the hotel in your message, taking the code from `wego places "<city>" --types city`), and **`--children` above 0 without `--children-ages`** (elsewhere a missing age is priced at 8; here that guess reaches someone who cannot correct it).
 
 Pass `--rooms N` for a stay that needs more than one room, the same flag `hotels search` takes. Rooms are 1-4 and never more than `--adults`, which defaults to 2, so send `--adults` alongside any `--rooms` above 2 or the link is refused. The guests spread evenly with the earlier rooms filled first, so the link opens the same occupancy the search priced.
 
