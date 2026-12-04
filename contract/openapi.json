@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Wego API",
-    "description": "Wego's travel API: places, flights, hotels and fares. Please see https://docs.wego.com for more details.",
-    "version": "0.19.1"
+    "description": "Wego's travel API: places, flights, hotels and fares. Please see https://agents.wego.com for more details.",
+    "version": "0.19.6"
   },
   "tags": [
     {
@@ -57,8 +57,8 @@
         "description": "OAuth2 authorization-code flow (PKCE supported) against the Wego auth server.",
         "flows": {
           "authorizationCode": {
-            "authorizationUrl": "https://auth.wego.com/user-auth/v2/users/oauth/authorize",
-            "tokenUrl": "https://auth.wego.com/user-auth/v2/users/oauth/token",
+            "authorizationUrl": "https://auth.example.invalid/user-auth/v2/users/oauth/authorize",
+            "tokenUrl": "https://auth.example.invalid/user-auth/v2/users/oauth/token",
             "x-scalar-client-id": "251815b9647317f4895122fd4924b7d44541d8fcc27be528435e3ad9bbf7e1ee",
             "x-usePkce": "SHA-256",
             "scopes": {
@@ -582,7 +582,7 @@
         "operationId": "getPlaces",
         "tags": ["Places"],
         "summary": "Resolve travel locations",
-        "description": "Resolves a free-text location query to canonical Wego places (cities, airports, states, districts, hotels) with codes and coordinates, for use in later flight and hotel searches. When metadata.hasAmbiguity is true, clarify with the user before proceeding.",
+        "description": "Resolves a free-text location query to canonical Wego places (cities, airports, states, districts, hotels) with codes and coordinates, for use in later flight and hotel searches. A numeric query also matches a city code. When metadata.hasAmbiguity is true, clarify with the user before proceeding.",
         "responses": {
           "200": {
             "description": "Matching places plus pagination/ambiguity metadata.",
@@ -5006,9 +5006,8 @@
                 "properties": {
                   "cityCode": {
                     "type": "string",
-                    "pattern": "^[A-Z]{3}$",
                     "example": "DXB",
-                    "description": "City code to search. One destination only, see oneOf."
+                    "description": "City code to search: a 3-letter code, or the numeric code some cities carry (Makkah is 8283). One destination only, see oneOf."
                   },
                   "hotelId": {
                     "type": "integer",
@@ -6274,7 +6273,7 @@
               "example": "BKK"
             },
             "required": true,
-            "description": "City code the link searches: a 3-letter code (BKK), or the numeric code a city without an airport carries (Makkah is 8283, Cannes is 1293-74). Take it from a places result's code or cityCode, never its numeric id. A lat/lng pair cannot be shared: wego.com serves no coordinate search URL. To link one hotel instead of a search, use the pageUrl that hotel carries."
+            "description": "Use three uppercase letters (BKK) or 1 to 9 digits, optionally followed by a hyphen and 1 to 9 more digits (8283 or 1293-74). Take the code from the Places result's code or cityCode, never its id. The website has no coordinate search URL. To link one hotel instead, use its pageUrl."
           },
           {
             "in": "query",
