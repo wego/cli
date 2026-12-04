@@ -4,12 +4,12 @@
 #
 # Deliberately NOT a catch-all `*` line: the rest of the tree is ordinary CLI code
 # reviewed the ordinary way. Branch protection on `main` requires a code-owner
-# review, so a `*` line would make these three people a bottleneck on every change.
-.github/workflows/   @sunny-wego @yeouchien-wego @chuyeowego
-.github/actions/     @sunny-wego @yeouchien-wego @chuyeowego
-.github/CODEOWNERS   @sunny-wego @yeouchien-wego @chuyeowego
-src/release-signing/ @sunny-wego @yeouchien-wego @chuyeowego
-scripts/             @sunny-wego @yeouchien-wego @chuyeowego
+# review, so a `*` line would make these owners a bottleneck on every change.
+.github/workflows/   @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+.github/actions/     @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+.github/CODEOWNERS   @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/release-signing/ @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+scripts/             @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # The SET OF PACKAGES that runs inside those same jobs, and the config that decides
 # what gets released. Same lever as the scripts above, which is why it belongs at the
@@ -34,10 +34,10 @@ scripts/             @sunny-wego @yeouchien-wego @chuyeowego
 #
 # Leading slashes are load-bearing: CODEOWNERS is gitignore-style, so a bare
 # `package.json` would match one at any depth rather than the repository root.
-/package.json                  @sunny-wego @yeouchien-wego @chuyeowego
-/bun.lock                      @sunny-wego @yeouchien-wego @chuyeowego
-/release-please-config.json    @sunny-wego @yeouchien-wego @chuyeowego
-/.release-please-manifest.json @sunny-wego @yeouchien-wego @chuyeowego
+/package.json                  @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+/bun.lock                      @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+/release-please-config.json    @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+/.release-please-manifest.json @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # THE SELF-UPDATE DECISION PATH. `src/release-signing/` above decides whether a
 # signed build record VERIFIES. These two decide what is done with that verdict,
@@ -56,8 +56,8 @@ scripts/             @sunny-wego @yeouchien-wego @chuyeowego
 # SECURITY.md already declares "the self-update path, including signature
 # verification and how an update decides what to install" in scope. Owning only
 # the verification half was the disagreement; this closes it.
-src/update.ts      @sunny-wego @yeouchien-wego @chuyeowego
-src/ring-follow.ts @sunny-wego @yeouchien-wego @chuyeowego
+src/update.ts      @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/ring-follow.ts @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # THE CREDENTIAL PATH, in scope by the same sentence in SECURITY.md:
 # "credential handling, the OAuth + PKCE login flow, token storage on disk".
@@ -86,12 +86,12 @@ src/ring-follow.ts @sunny-wego @yeouchien-wego @chuyeowego
 #     command runs first on a fresh machine fixes that directory's mode, so a
 #     change here can downgrade token storage from a command that never mentions
 #     a token.
-src/oauth.ts          @sunny-wego @yeouchien-wego @chuyeowego
-src/pkce.ts           @sunny-wego @yeouchien-wego @chuyeowego
-src/loopback.ts       @sunny-wego @yeouchien-wego @chuyeowego
-src/paste-callback.ts @sunny-wego @yeouchien-wego @chuyeowego
-src/storage.ts        @sunny-wego @yeouchien-wego @chuyeowego
-src/config-dir.ts     @sunny-wego @yeouchien-wego @chuyeowego
+src/oauth.ts          @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/pkce.ts           @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/loopback.ts       @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/paste-callback.ts @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/storage.ts        @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/config-dir.ts     @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # The two that decide WHERE a credential goes and whether it may travel in
 # cleartext. Neither is purely a security file, and both are included anyway:
@@ -108,8 +108,8 @@ src/config-dir.ts     @sunny-wego @yeouchien-wego @chuyeowego
 #     on BOTH paths. It does see ordinary config churn; that cost is accepted
 #     because the guard is a single `superRefine` away from allowing cleartext
 #     everywhere.
-src/target.ts @sunny-wego @yeouchien-wego @chuyeowego
-src/config.ts @sunny-wego @yeouchien-wego @chuyeowego
+src/target.ts @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/config.ts @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # THE AGENT'S INSTRUCTIONS. `skills/wego/SKILL.md` is compiled into the binary
 # (`src/skill-embed.ts`) and, after every self-update, written into each agent
@@ -126,16 +126,16 @@ src/config.ts @sunny-wego @yeouchien-wego @chuyeowego
 # Signing is not the gap: the remote skill channel is gone, so the body is
 # exactly as trustworthy as the verified binary. As with `package.json` above,
 # the bytes are genuinely the release, and review is the only control.
-skills/            @sunny-wego @yeouchien-wego @chuyeowego
-plugin/            @sunny-wego @yeouchien-wego @chuyeowego
-src/skill.ts       @sunny-wego @yeouchien-wego @chuyeowego
-src/skill-embed.ts @sunny-wego @yeouchien-wego @chuyeowego
+skills/            @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+plugin/            @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/skill.ts       @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
+src/skill-embed.ts @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # THE DECLARED SCOPE. The self-update and credential entries above cite
 # SECURITY.md as their reason for being owned. If any writer could narrow that
 # scope without a signer's review, the stated reason for owning those paths
 # could shrink with it.
-/SECURITY.md @sunny-wego @yeouchien-wego @chuyeowego
+/SECURITY.md @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # THE INPUT TO THE api<->cli CONTRACT CHECK. Owned for REVIEW VISIBILITY, not
 # for runtime reach - and the distinction is the reason this comment exists.
@@ -173,7 +173,7 @@ src/skill-embed.ts @sunny-wego @yeouchien-wego @chuyeowego
 # LOW URGENCY, recorded as such. No credential and no executable path runs
 # through here; the cost of being wrong is a weakened compile-time check, not a
 # redirected token.
-contract/openapi.json @sunny-wego @yeouchien-wego @chuyeowego
+contract/openapi.json @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # THE INTEGRATION TIER. Unlike the unit tests below, it is a release gate:
 # `release` needs `integration (<target>)` on every target but Windows, so what this
@@ -186,7 +186,7 @@ contract/openapi.json @sunny-wego @yeouchien-wego @chuyeowego
 #     itself, and every scenario still reads green.
 #   - `fixtures/` is what the fake answers with. A fixture copied from a real
 #     response must not carry the account it came from; review is the check.
-integration/ @sunny-wego @yeouchien-wego @chuyeowego
+integration/ @sunny-wego @yeouchien-wego @chuyeowego @ahsan-amin-wego
 
 # Deliberately NOT owned, so the omissions read as decisions rather than gaps:
 #
