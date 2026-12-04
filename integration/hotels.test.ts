@@ -452,6 +452,25 @@ describe("hotels search", () => {
     expect(createBody(fake)).not.toHaveProperty("hotelId");
   });
 
+  // Makkah as Places returns it: its id (16907) differs from its code.
+  it("searches Makkah by its code 8283, never its Places id", async () => {
+    signIn(s.home);
+    const fake = s.fake({
+      routes: [
+        route("places-makkah"),
+        route("hotels-search-create"),
+        route("hotels-search-results"),
+      ],
+    });
+    const result = await s.run(["hotels", "search", "8283", ...DATES]);
+
+    expect(result.code).toBe(0);
+    expect(fake.requests("getPlaces")[0]?.query.get("query")).toBe("8283");
+    expect(createBody(fake)).toMatchObject({ cityCode: "8283" });
+    expect(createBody(fake)).not.toHaveProperty("hotelId");
+    expect(JSON.stringify(createBody(fake))).not.toContain("16907");
+  });
+
   it("keeps an all-digit location that Places lists as no city a hotelId", async () => {
     signIn(s.home);
     const fake = s.fake({
