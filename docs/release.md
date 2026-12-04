@@ -263,7 +263,7 @@ nothing.
 it passes. It refuses unless *both* the dispatcher and whoever started this
 particular run are named promoters. The list lives in
 `.github/workflows/promote-cli.yml` and that file is the authority; at the time
-of writing it is `sunny-wego`, `yeouchien-wego`, `chuyeowego`.
+of writing it is `sunny-wego`, `yeouchien-wego`, `chuyeowego`, `ahsan-amin-wego`.
 
 **Why two actors and not one.** Re-running an existing workflow run needs only
 write access, and on a re-run GitHub still reports the *original* dispatcher in

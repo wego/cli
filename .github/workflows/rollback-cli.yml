@@ -56,7 +56,7 @@ jobs:
         env:
           ACTOR: ${{ github.actor }}
           TRIGGERING_ACTOR: ${{ github.triggering_actor }}
-          PROMOTERS: sunny-wego yeouchien-wego chuyeowego
+          PROMOTERS: sunny-wego yeouchien-wego chuyeowego ahsan-amin-wego
         run: |
           set -euo pipefail
 
