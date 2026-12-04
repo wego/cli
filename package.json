@@ -24,7 +24,8 @@
     "prepare": "husky"
   },
   "overrides": {
-    "zod": "4.6.6"
+    "zod": "4.6.6",
+    "cross-spawn": "7.1.0"
   },
   "dependencies": {
     "zod": "4.6.6"
