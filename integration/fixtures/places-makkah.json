@@ -1,0 +1,23 @@
+{
+  "op": "getPlaces",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "id": 16907,
+        "code": "8283",
+        "name": "Makkah",
+        "type": "city",
+        "cityCode": "8283",
+        "latitude": 21.3891,
+        "longitude": 39.8579
+      }
+    ],
+    "metadata": {
+      "resultCount": 1,
+      "totalCandidates": 1,
+      "hasMore": false,
+      "hasAmbiguity": false
+    }
+  }
+}

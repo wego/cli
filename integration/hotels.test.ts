@@ -391,11 +391,6 @@ describe("hotels usage errors: exit 2, no request", () => {
       "--rooms",
     ],
     [
-      "share: a hotelId, naming the city code as the way through",
-      ["hotels", "share", "710862", ...DATES],
-      "city code",
-    ],
-    [
       "share: lat,lng",
       ["hotels", "share", "13.75,100.5", ...DATES],
       "city code",
@@ -455,6 +450,25 @@ describe("hotels search", () => {
     expect(fake.requests("getPlaces")[0]?.query.get("query")).toBe("8283");
     expect(createBody(fake)).toMatchObject({ cityCode: "8283" });
     expect(createBody(fake)).not.toHaveProperty("hotelId");
+  });
+
+  // Makkah as Places returns it: its id (16907) differs from its code.
+  it("searches Makkah by its code 8283, never its Places id", async () => {
+    signIn(s.home);
+    const fake = s.fake({
+      routes: [
+        route("places-makkah"),
+        route("hotels-search-create"),
+        route("hotels-search-results"),
+      ],
+    });
+    const result = await s.run(["hotels", "search", "8283", ...DATES]);
+
+    expect(result.code).toBe(0);
+    expect(fake.requests("getPlaces")[0]?.query.get("query")).toBe("8283");
+    expect(createBody(fake)).toMatchObject({ cityCode: "8283" });
+    expect(createBody(fake)).not.toHaveProperty("hotelId");
+    expect(JSON.stringify(createBody(fake))).not.toContain("16907");
   });
 
   it("keeps an all-digit location that Places lists as no city a hotelId", async () => {
@@ -1370,6 +1384,19 @@ describe("hotels share", () => {
     expect(json<{ searchUrl: string }>(result).searchUrl).toBe(
       body("hotels-search-link").searchUrl,
     );
+  });
+
+  it.each(["8283", "1293-74"])("shares a city with code %s", async (code) => {
+    signIn(s.home);
+    const fake = s.fake({
+      routes: [
+        route("hotels-search-link"),
+        ...placesKnowing({ [code]: "city" }),
+      ],
+    });
+    const result = await s.run(["hotels", "share", code, ...DATES]);
+    expect(result.code).toBe(0);
+    expect(query(fake, "getHotelSearchLink").cityCode).toBe(code);
   });
 
   it("sends --rooms, the same occupancy vocabulary as hotels search", async () => {
