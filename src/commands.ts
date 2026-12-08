@@ -2403,9 +2403,9 @@ export function parseHotelsShareArgs(
     throw new Error(`Unexpected argument: ${extra[0]}\n${HOTELS_SHARE_USAGE}`);
   }
   // Not `locationFields`: its message names hotelId and lat,lng, the two shapes this command refuses.
-  if (!/^[A-Z]{3}$/.test(location)) {
+  if (!/^([A-Z]{3}|\d{1,9}(-\d{1,9})?)$/.test(location)) {
     throw new Error(
-      `A durable link needs a city, so "${location}" cannot be shared: wego.com serves no hotel-level or coordinate search URL. Pass an uppercase 3-letter city code, which \`${PROG} places <name> --types city\` reports as code.`,
+      `A durable link needs a city, so "${location}" cannot be shared: wego.com serves no hotel-level or coordinate search URL. Pass a city code from \`${PROG} places <name> --types city\`: 3 uppercase letters (BKK), or the numeric code a city without an airport carries (Makkah is 8283).`,
     );
   }
   const query: WireQueryValues<"getHotelSearchLink"> = {

@@ -3,7 +3,7 @@
   "info": {
     "title": "Wego API",
     "description": "Wego's travel API: places, flights, hotels and fares. Please see https://agents.wego.com for more details.",
-    "version": "0.19.5"
+    "version": "0.19.6"
   },
   "tags": [
     {
@@ -6270,11 +6270,10 @@
             "name": "cityCode",
             "schema": {
               "type": "string",
-              "pattern": "^[A-Z]{3}$",
               "example": "BKK"
             },
             "required": true,
-            "description": "City code the link searches, e.g. BKK. Take it from a places result's code or cityCode, never its numeric id. A lat/lng pair cannot be shared: wego.com serves no coordinate search URL. To link one hotel instead of a search, use the pageUrl that hotel carries."
+            "description": "Use three uppercase letters (BKK) or 1 to 9 digits, optionally followed by a hyphen and 1 to 9 more digits (8283 or 1293-74). Take the code from the Places result's code or cityCode, never its id. The website has no coordinate search URL. To link one hotel instead, use its pageUrl."
           },
           {
             "in": "query",
