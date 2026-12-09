@@ -163,4 +163,16 @@ describe("help shape", () => {
     expect(UNINSTALL_USAGE).toMatch(/--dir skill install is not touched/);
     expect(TELEMETRY_USAGE).toContain("WEGO_CLI_TELEMETRY");
   });
+
+  // `?stops=` is a set: the values are OR'd, so a "max" reading sends
+  // `--stops 1` for "at most one stop" and silently drops every nonstop.
+  it("--stops reads as exact counts with the at-most form, not a bound", () => {
+    const line = RESULTS_USAGE.split("\n").find((l) =>
+      l.startsWith("  --stops "),
+    );
+    expect(line).toBeDefined();
+    expect(line).not.toMatch(/\bmax/i);
+    expect(line).toContain("Exact stop counts");
+    expect(line).toContain("At most 1 is 0,1");
+  });
 });

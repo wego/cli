@@ -45,6 +45,16 @@ describe("embedded skill files", () => {
     expect(body.split("\n").length).toBeLessThan(500);
     expect(body.length).toBeGreaterThan(500);
   });
+
+  it("teaches `--stops 0,1` as the at-most-one-stop form", async () => {
+    const cli = SKILLS[0].files.find(
+      ({ path }) => path === "references/cli.md",
+    );
+    expect(cli).toBeDefined();
+    const body = (await cli?.read()) ?? "";
+    expect(body).toContain("`--stops 0,1` for at most one stop");
+    expect(body).toContain("`--stops` selects exact stop counts");
+  });
 });
 
 describe("SKILLS registry", () => {
