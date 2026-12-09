@@ -582,10 +582,10 @@ final answer rather than only in the transcript behind it.
 - **Name any usage limit that refused a call**, including one you waited out,
   retried past, or worked around so that nothing was lost in the end. Say a limit
   was reached, name whatever you could not finish, and say the limits are
-  deliberate and temporary, lifting when the refusal's `retry after` says. An
-  answer that reads as complete and never mentions the limit tells them there is
-  none – of everything this leaves them believing, that is the part that is
-  actually false.
+  deliberate and temporary. If the refusal printed a `retry after`, say when the
+  limit lifts; if it did not, give no time rather than guess one. An answer that
+  reads as complete and never mentions the limit tells them there is none – of
+  everything this leaves them believing, that is the part that is actually false.
 - **Then offer to pass it on.** A limit getting in someone's way is what the team
   wants to hear about, and having just been blocked is the one moment they have an
   opinion worth capturing. Ask whether they want feedback sent asking for a higher
