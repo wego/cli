@@ -139,7 +139,7 @@ function ratesScopeRemedy(err: ApiHttpError, prog: string): string[] {
 function rateLimitRemedy(err: ApiHttpError, prog: string): string[] {
   if (err.code !== "rate_limited") return [];
   return [
-    `usage limits on this research preview are deliberate – ask for a higher limit with \`${prog} feedback --message "..."\``,
+    `usage limits are deliberate – ask for a higher limit with \`${prog} feedback --message "..."\``,
   ];
 }
 

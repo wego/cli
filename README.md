@@ -258,7 +258,7 @@ Running from source needs the public endpoint and client configuration as well;
   and the reserved `.localhost` suffix) and refused everywhere else, because the
   access token travels to whatever that URL names.
 - Every priced read names its currency and which setting chose that currency.
-- Creating a search is metered, because the API is a research preview. The CLI
+- Creating a search is metered. The CLI
   tells you when it reaches a limit, including a limit it waited out.
 
 ## Development

@@ -166,7 +166,7 @@ const COMMANDS: readonly (readonly [string, string])[] = [
 
 export function helpText(prog: string): string {
   return [
-    `${prog} – Wego API CLI (Research Preview)`,
+    `${prog} – Wego API CLI`,
     `Early and may change. Tell us how it went: \`${prog} feedback\`.`,
     "",
     `Usage: ${prog} <command> [flags]`,
