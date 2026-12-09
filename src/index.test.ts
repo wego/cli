@@ -38,10 +38,8 @@ describe("helpText", () => {
     }
   });
 
-  it("says Research Preview up front, and names the flavor's own feedback command", () => {
-    expect(helpText("wego")).toContain(
-      "wego – Wego API CLI (Research Preview)",
-    );
+  it("names the CLI up front, and names the flavor's own feedback command", () => {
+    expect(helpText("wego").split("\n")[0]).toBe("wego – Wego API CLI");
     expect(helpText("wegostaging")).toContain("`wegostaging feedback`");
   });
 

@@ -138,7 +138,7 @@ forward exactly as returned.
   token, and never reads or prints the credentials file.
 - Every price comes from the response that carried it, and each priced read names
   its currency and which setting chose that currency.
-- Creating a search is metered, because the API is a research preview. The skill
+- Creating a search is metered. The skill
   works inside that budget and tells the user when it reaches a limit, including
   a limit it waited out.
 

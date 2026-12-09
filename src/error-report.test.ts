@@ -142,7 +142,7 @@ describe("formatCliError (actionable stderr line)", () => {
     expect(msg).toContain("retry after 7s");
   });
 
-  it("adds the research-preview + feedback hint for a per-user quota rejection", () => {
+  it("adds the deliberate-limit + feedback hint for a per-user quota rejection", () => {
     const msg = formatCliError(
       new ApiHttpError(429, "POST /v1/flights/searches", {
         code: "rate_limited",
@@ -151,7 +151,7 @@ describe("formatCliError (actionable stderr line)", () => {
       }),
       "wego",
     );
-    expect(msg).toContain("research preview");
+    expect(msg).toContain("usage limits are deliberate");
     expect(msg).toContain('wego feedback --message "..."');
     expect(msg).toContain("retry after 60s");
   });
@@ -165,7 +165,7 @@ describe("formatCliError (actionable stderr line)", () => {
       }),
       "wego",
     );
-    expect(msg).not.toContain("research preview");
+    expect(msg).not.toContain("usage limits are deliberate");
     expect(msg).not.toContain("feedback");
   });
 
