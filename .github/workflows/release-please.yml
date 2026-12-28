@@ -41,7 +41,7 @@ jobs:
       cancel-in-progress: false
     steps:
       # A short-lived installation token, scoped to this repository. Not a PAT.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         id: app-token
         with:
           app-id: ${{ vars.RELEASE_PLEASE_APP_ID }}
@@ -49,7 +49,7 @@ jobs:
 
       # The tag is pushed as the App, so it starts `release-cli.yml`. With
       # `github.token` the tag would start nothing.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
         id: release
         with:
           token: ${{ steps.app-token.outputs.token }}
